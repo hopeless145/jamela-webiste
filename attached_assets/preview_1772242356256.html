@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jamela</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg1:#07070b;
+  --bg2:#0e0b12;
+  --paper:#eadfcd;
+  --paper2:#d9cbb6;
+  --pink:#ff4d6d;
+  --white:#f5f5f5;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 15% 20%, rgba(255,77,109,.12), transparent 55%),
+    radial-gradient(900px 650px at 85% 25%, rgba(120,15,35,.28), transparent 58%),
+    radial-gradient(900px 650px at 50% 88%, rgba(234,223,205,.10), transparent 62%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+/* film grain */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+  opacity:.12;
+  z-index:0;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,.06), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(255,77,109,.06), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(234,223,205,.05), transparent 50%);
+  opacity:.9;
+  z-index:0;
+}
+body > *{position:relative;z-index:1}
+
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:70px 35px;
+  text-align:center;
+}
+
+/* subtle fade animation */
+.reveal{
+  opacity:0;
+  transform: translateY(14px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform: translateY(0);
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  letter-spacing:.5px;
+}
+
+p{
+  line-height:1.9;
+  opacity:.92;
+  max-width:850px;
+}
+
+.glow{
+  color:var(--pink);
+  text-shadow:0 0 15px rgba(255,77,109,.55);
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:
+    radial-gradient(900px 600px at 20% 30%, rgba(255,77,109,.16), transparent 60%),
+    radial-gradient(900px 600px at 80% 20%, rgba(120,15,35,.34), transparent 55%),
+    linear-gradient(180deg, #0b0b0f, #120a12);
+}
+
+/* ---------- STICKY NAV ---------- */
+.navbar{
+  width:min(980px, 96vw);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  padding:12px 12px;
+  border-radius:22px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 70px rgba(0,0,0,.35);
+  margin:22px 0 18px;
+}
+.navbar.sticky{
+  position:fixed;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:999;
+}
+.navbar a{
+  text-decoration:none;
+  color:#fff; /* keep same text color */
+  font-size:.95rem;
+  letter-spacing:.5px;
+  padding:8px 14px;
+  border-radius:20px;
+  border:1px solid rgba(255,77,109,.50);
+  transition:.25s ease;
+  background:rgba(255,255,255,.04);
+}
+.navbar a:hover{
+  background:rgba(255,77,109,.18);
+  border-color:rgba(255,77,109,.95);
+  transform:scale(1.04);
+}
+.navbar a.active{
+  background:rgba(255,77,109,.24);
+  border-color:rgba(255,77,109,1);
+  box-shadow:0 10px 26px rgba(255,77,109,.18);
+}
+.anchor-pad{scroll-margin-top:110px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  margin-top:24px;
+  padding:12px 25px;
+  background: linear-gradient(135deg, rgba(255,77,109,1), rgba(170,20,60,1));
+  border:none;
+  border-radius:30px;
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.25s ease;
+  box-shadow: 0 18px 45px rgba(255,77,109,.18);
+}
+.btn:hover{
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 22px 60px rgba(255,77,109,.24);
+}
+
+/* ---------- MUSIC/BANDS ---------- */
+.music{
+  background:
+    radial-gradient(900px 600px at 50% 30%, rgba(255,77,109,.10), transparent 60%),
+    radial-gradient(900px 650px at 50% 95%, rgba(234,223,205,.09), transparent 62%),
+    linear-gradient(180deg, #0c0c13, #120913);
+}
+
+.paper-card{
+  width:min(820px, 94vw);
+  margin-top:18px;
+  padding:26px 22px;
+  border-radius:22px;
+  background:
+    radial-gradient(900px 500px at 15% 20%, rgba(255,255,255,.10), transparent 55%),
+    linear-gradient(180deg, rgba(234,223,205,.10), rgba(234,223,205,.06));
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow: 0 26px 80px rgba(0,0,0,.42);
+  backdrop-filter: blur(6px);
+  position:relative;
+  overflow:hidden;
+}
+.paper-card::before{
+  content:"";
+  position:absolute;
+  inset:-40px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 12px, rgba(0,0,0,.02) 12px 24px);
+  opacity:.25;
+  pointer-events:none;
+}
+
+.band-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:min(520px,92vw);
+  margin:0 auto;
+}
+.band-buttons button{
+  background: rgba(255,255,255,.04);
+  border: 1.6px solid rgba(255,77,109,.65);
+  color:#fff;
+  padding:12px 18px;
+  font-size:1.1rem;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.25s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+.band-buttons button:hover{
+  background: rgba(255,77,109,.18);
+  border-color: rgba(255,77,109,.95);
+  transform:scale(1.04);
+}
+
+/* decorative cherries on cards */
+.cherries{
+  position:absolute;
+  top:-18px;
+  right:14px;
+  display:flex;
+  gap:8px;
+  opacity:.85;
+  pointer-events:none;
+}
+.cherry{
+  position:relative;
+  width:14px;height:14px;border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.25), transparent 45%), rgba(170,20,60,1);
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+}
+.cherry::after{
+  content:"";
+  position:absolute;
+  width:10px;height:10px;
+  border:2px solid rgba(234,223,205,.35);
+  border-left:none;border-bottom:none;
+  transform: rotate(35deg);
+  top:-8px;left:6px;
+  border-radius:2px;
+  opacity:.7;
+}
+
+/* ---------- FOOD: icons + sticker images + sparkles + badge ---------- */
+.food-grid{
+  width:100%;
+  margin-top:16px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap:16px;
+  align-items:stretch;
+}
+.food-card{
+  position:relative;
+  text-align:left;
+  border-radius:20px;
+  padding:18px 16px 16px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 55px rgba(0,0,0,.28);
+  overflow:hidden;
+  transform: translateZ(0);
+}
+.food-card:hover{
+  border-color: rgba(255,77,109,.35);
+}
+.food-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;
+}
+.food-icon{
+  width:34px;height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background: rgba(255,77,109,.12);
+  border:1px solid rgba(255,77,109,.35);
+  box-shadow: 0 10px 25px rgba(255,77,109,.10);
+  flex:0 0 auto;
+  font-size:18px;
+}
+.food-card p{max-width:none;margin:0 0 10px; opacity:.92}
+.food-card .fun-fact{
+  color:var(--pink);
+  font-style:italic;
+  text-shadow:0 0 18px rgba(255,77,109,.18);
+  opacity:1;
+  margin:0;
+}
+
+/* scrapbook sticker image */
+.sticker{
+  width:100%;
+  max-width:360px;
+  margin:10px auto 14px;
+  position:relative;
+  transform: rotate(var(--rot, -2deg));
+}
+.sticker img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  border-radius:16px;
+  border:6px solid rgba(255,255,255,.92);
+  box-shadow: 0 18px 40px rgba(0,0,0,.32);
+}
+.sticker::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:14px;
+  width:110px;
+  height:28px;
+  background: rgba(234,223,205,.35);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;
+  transform: rotate(-8deg);
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+  backdrop-filter: blur(4px);
+}
+.sticker::after{
+  content:"";
+  position:absolute;
+  bottom:-10px;
+  right:18px;
+  width:85px;
+  height:26px;
+  background: rgba(255,77,109,.14);
+  border:1px solid rgba(255,77,109,.20);
+  border-radius:10px;
+  transform: rotate(9deg);
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+  backdrop-filter: blur(4px);
+  opacity:.85;
+}
+
+/* Jamela's Favorites badge */
+.badge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:.82rem;
+  letter-spacing:.4px;
+  background: rgba(255,77,109,.16);
+  border:1px solid rgba(255,77,109,.35);
+  box-shadow: 0 14px 30px rgba(255,77,109,.10);
+  backdrop-filter: blur(6px);
+}
+.badge b{color:var(--pink)}
+
+/* sparkles on hover */
+.sparkles{
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  opacity:0;
+}
+.food-card:hover .sparkles{
+  opacity:1;
+  animation: sparkleFade .8s ease forwards;
+}
+.sparkles::before,
+.sparkles::after{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.28), transparent 18%),
+    radial-gradient(circle at 70% 25%, rgba(255,77,109,.26), transparent 16%),
+    radial-gradient(circle at 35% 75%, rgba(255,255,255,.24), transparent 16%),
+    radial-gradient(circle at 80% 70%, rgba(255,77,109,.22), transparent 14%),
+    radial-gradient(circle at 55% 55%, rgba(255,255,255,.16), transparent 16%);
+  filter: blur(.2px);
+  transform: translateZ(0);
+}
+.sparkles::after{
+  opacity:.55;
+  transform: scale(1.02);
+}
+@keyframes sparkleFade{
+  0%{opacity:0; transform: translateY(4px)}
+  20%{opacity:1}
+  100%{opacity:0; transform: translateY(-2px)}
+}
+
+/* snacks list cards */
+.snack-grid{
+  width:100%;
+  margin-top:18px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:14px;
+}
+.snack{
+  position:relative;
+  border-radius:18px;
+  padding:16px 14px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow: 0 18px 55px rgba(0,0,0,.22);
+  text-align:left;
+  overflow:hidden;
+}
+.snack h3{
+  margin:0 0 8px;
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.snack h3 span{
+  display:grid;
+  place-items:center;
+  width:30px;height:30px;
+  border-radius:10px;
+  background: rgba(255,77,109,.12);
+  border:1px solid rgba(255,77,109,.30);
+}
+.snack p{margin:0 0 10px; opacity:.92}
+.snack .fun-fact{margin:0}
+
+/* ---------- SCRAPBOOK ---------- */
+.scrapbook-section{
+  background:
+    radial-gradient(900px 600px at 50% 20%, rgba(255,77,109,.11), transparent 60%),
+    radial-gradient(900px 650px at 20% 85%, rgba(234,223,205,.12), transparent 58%),
+    linear-gradient(180deg, #0f0c14, #120913);
+}
+.scrapbook-page{
+  position:relative;
+  width:min(520px,92vw);
+  aspect-ratio:3/4;
+  margin:0 auto;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.55),
+    0 0 0 10px rgba(255,255,255,.03);
+  background:url("assets/scrapbook.png") center/cover no-repeat;
+}
+.scrapbook-page::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: radial-gradient(circle at 50% 35%, transparent 55%, rgba(0,0,0,.35) 100%);
+}
+.shot{
+  position:absolute;
+  object-fit:cover;
+  border-radius:6px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.30);
+  filter:saturate(1.05) contrast(1.05) brightness(.98);
+  transition:transform .25s ease, filter .25s ease;
+}
+.shot:hover{
+  transform:scale(1.03) rotate(var(--r,0deg));
+  filter:saturate(1.08) contrast(1.05);
+}
+.s1{left:14%;top:18%;width:34%;height:26%;transform:rotate(-8deg);--r:-8deg}
+.s2{left:56%;top:22%;width:28%;height:22%;transform:rotate(7deg);--r:7deg}
+.s3{left:16%;top:52%;width:30%;height:22%;transform:rotate(-6deg);--r:-6deg}
+.s4{left:50%;top:52%;width:34%;height:26%;transform:rotate(10deg);--r:10deg}
+
+/* ---------- LETTER ---------- */
+.letter{
+  background:
+    radial-gradient(900px 600px at 50% 15%, rgba(255,77,109,.10), transparent 65%),
+    radial-gradient(900px 650px at 50% 90%, rgba(234,223,205,.10), transparent 65%),
+    linear-gradient(180deg, #120913, #0b0b0f);
+}
+
+/* ---------- BAND PAGES ---------- */
+.band-page{
+  min-height:100vh;
+  padding:80px 30px;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:
+    radial-gradient(900px 650px at 50% 20%, rgba(255,77,109,.12), transparent 60%),
+    radial-gradient(700px 520px at 20% 80%, rgba(234,223,205,.10), transparent 55%),
+    radial-gradient(700px 520px at 85% 75%, rgba(120,15,35,.20), transparent 58%),
+    linear-gradient(180deg, #0b0b12, #0a0a10);
+}
+.fun-fact{
+  color:var(--pink);
+  font-style:italic;
+  opacity:1;
+  text-shadow:0 0 18px rgba(255,77,109,.18);
+}
+.back-btn{
+  margin-top:22px;
+  background: rgba(255,255,255,.04);
+  border:1.6px solid rgba(255,255,255,.12);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.25s ease;
+  backdrop-filter: blur(6px);
+}
+.back-btn:hover{
+  border-color: rgba(255,77,109,.85);
+  transform:scale(1.03);
+}
+
+/* ---------- Scroll-to-top arrow ---------- */
+.scroll-top{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:linear-gradient(135deg, #ff4d6d, #a8143c);
+  color:#fff;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 30px rgba(255,77,109,.3);
+  transition:.3s ease;
+  z-index:1000;
+}
+.scroll-top:hover{transform:scale(1.1)}
+
+/* ---------- Music player (corner) ---------- */
+.player{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  width:min(320px, 86vw);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 22px 60px rgba(0,0,0,.35);
+  padding:12px 12px;
+  z-index:1000;
+}
+.player-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.player-title{
+  font-size:.9rem;
+  opacity:.92;
+}
+.player-title b{color:var(--pink)}
+.player-toggle{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff;
+  border-radius:12px;
+  padding:6px 10px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.player-toggle:hover{border-color:rgba(255,77,109,.8); transform:scale(1.03)}
+.player audio{
+  width:100%;
+  height:34px;
+  display:block;
+}
+.player.collapsed audio{display:none}
+.player.collapsed{width:220px}
+
+/* ---------- Falling cherries ---------- */
+#cherry-rain{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+.falling-cherry{
+  position:absolute;
+  top:-40px;
+  width:16px;height:16px;border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.25), transparent 45%), rgba(170,20,60,1);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+  opacity:.75;
+  animation: fall linear forwards;
+}
+.falling-cherry::after{
+  content:"";
+  position:absolute;
+  width:10px;height:10px;
+  border:2px solid rgba(234,223,205,.35);
+  border-left:none;border-bottom:none;
+  transform: rotate(35deg);
+  top:-8px;left:7px;
+  border-radius:2px;
+  opacity:.7;
+}
+@keyframes fall{
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+  100% { transform: translateY(110vh) translateX(var(--drift)) rotate(220deg); }
+}
+
+/* footer */
+footer{
+  padding:20px;
+  text-align:center;
+  background: linear-gradient(180deg, rgba(10,10,14,1), rgba(7,7,10,1));
+  border-top: 1px solid rgba(255,255,255,.06);
+  font-size:.9rem;
+  opacity:.65;
+}
+
+/* responsive */
+@media (max-width:520px){
+  section{padding:70px 22px}
+  .navbar.sticky{top:10px}
+  .food-title{font-size:1.25rem}
+  .sticker img{height:165px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="cherry-rain" aria-hidden="true"></div>
+
+<div class="player" id="player">
+  <div class="player-top">
+    <div class="player-title">for <b>jamela</b> • play your vibe</div>
+    <button class="player-toggle" id="playerToggle" onclick="togglePlayer()">hide</button>
+  </div>
+
+  <!-- IMPORTANT: add your own audio file (your own / licensed / non-copyright).
+       Put it in your repo like: assets/song.mp3 then set src="assets/song.mp3" -->
+  <audio id="audio" controls preload="none">
+    <source src="assets/song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<section class="hero anchor-pad" id="top">
+  <h1 class="reveal">For <span class="glow">Jamela</span></h1>
+
+  <nav class="navbar reveal" id="nav">
+    <a href="#top" data-target="top">Intro</a>
+    <a href="#music" data-target="music">Music</a>
+    <a href="#bands" data-target="bands">Bands</a>
+    <a href="#food" data-target="food">Food</a>
+    <a href="#games" data-target="games">Games</a>
+    <a href="#books" data-target="books">Books</a>
+    <a href="#letter" data-target="letter">Letter</a>
+  </nav>
+
+  <p class="reveal">
+    ever since you came into my life everything changed. the world feels softer and warmer and i swear you made me feel like my heart finally found its place.
+  </p>
+</section>
+
+<section class="music anchor-pad" id="music">
+  <h2 class="reveal">Music</h2>
+  <p class="reveal">
+    your taste is legendary and i love how you feel music like it’s not just sound it’s a whole feeling.
+    it makes everything hit deeper and i swear it makes me think of you without even trying.
+  </p>
+
+  <div class="paper-card reveal">
+    <div class="cherries" aria-hidden="true">
+      <div class="cherry"></div>
+      <div class="cherry"></div>
+    </div>
+
+    <h2 class="anchor-pad" id="bands" style="margin-bottom:14px">Your Favorite Bands</h2>
+
+    <div class="band-buttons">
+      <button onclick="openBand('metallica')">Metallica</button>
+      <button onclick="openBand('aic')">Alice in Chains</button>
+      <button onclick="openBand('radiohead')">Radiohead</button>
+      <button onclick="openBand('him')">HIM</button>
+    </div>
+
+    <button class="btn" style="margin-top:22px" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">my favorite pics of you</button>
+  </div>
+</section>
+
+<section class="scrapbook-section anchor-pad" id="gallery">
+  <h2 class="reveal">My Favorite Pictures of You</h2>
+
+  <!-- IMPORTANT:
+       put your scrapbook background image in your repo:
+       assets/scrapbook.png
+       replace the 4 src links with your real pics -->
+  <div class="scrapbook-page reveal">
+    <img class="shot s1" src="https://via.placeholder.com/900x1200" alt="pic 1">
+    <img class="shot s2" src="https://via.placeholder.com/900x1200" alt="pic 2">
+    <img class="shot s3" src="https://via.placeholder.com/900x1200" alt="pic 3">
+    <img class="shot s4" src="https://via.placeholder.com/1200x900" alt="pic 4">
+  </div>
+
+  <button class="btn reveal" style="margin-top:22px" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">a letter</button>
+</section>
+
+<section class="music anchor-pad" id="food">
+  <h2 class="reveal">Food</h2>
+
+  <div class="paper-card reveal">
+    <div class="cherries" aria-hidden="true">
+      <div class="cherry"></div>
+      <div class="cherry"></div>
+    </div>
+
+    <p style="margin-bottom:14px">
+      this is literally jamela’s favorites and i swear every time i think about these foods i can imagine you being happy and comfy and that alone makes me smile.
+    </p>
+
+    <div class="food-grid">
+
+      <!-- Burrito -->
+      <div class="food-card">
+        <div class="sparkles"></div>
+        <div class="badge"><b>Jamela’s Favorites</b></div>
+
+        <div class="food-title">
+          <div class="food-icon">🌯</div>
+          <div>Burrito</div>
+        </div>
+
+        <!-- replace images with your own files (recommended):
+             assets/food/burrito.jpg etc -->
+        <div class="sticker" style="--rot:-3deg;">
+          <img src="assets/food/burrito.jpg" onerror="this.src='https://via.placeholder.com/900x600?text=Burrito+Pic';" alt="burrito">
+        </div>
+
+        <p>
+          a burrito is warm comfort wrapped up in one perfect bite. it’s simple but it always hits.
+          soft tortilla, filling that feels rich and satisfying, and that cozy feeling like you’re eating something that actually makes your day better.
+          and i love that you like burritos because it fits you in a weird way. warm, comforting, and always a win.
+        </p>
+
+        <p class="fun-fact">
+          fun fact: burritos became super popular in the united states through california and northern mexico style food, and now there are a million versions everywhere.
+        </p>
+      </div>
+
+      <!-- Steak -->
+      <div class="food-card">
+        <div class="sparkles"></div>
+        <div class="badge"><b>Jamela’s Favorites</b></div>
+
+        <div class="food-title">
+          <div class="food-icon">🥩</div>
+          <div>Steak</div>
+        </div>
+
+        <div class="sticker" style="--rot:2deg;">
+          <img src="assets/food/steak.jpg" onerror="this.src='https://via.placeholder.com/900x600?text=Steak+Pic';" alt="steak">
+        </div>
+
+        <p>
+          steak is simple but powerful. it’s all about flavor and that perfect balance between tenderness and richness.
+          when it’s cooked right it’s juicy and deep and it feels like a real meal that makes you feel full and calm.
+          i love that you like steak because it feels bold and classic, like something that never goes out of style.
+        </p>
+
+        <p class="fun-fact">
+          fun fact: wagyu from japan is famous for its intense marbling and tenderness, and some cuts can cost hundreds because of the quality.
+        </p>
+      </div>
+
+      <!-- Chicken Burger -->
+      <div class="food-card">
+        <div class="sparkles"></div>
+        <div class="badge"><b>Jamela’s Favorites</b></div>
+
+        <div class="food-title">
+          <div class="food-icon">🍔</div>
+          <div>Chicken Burger</div>
+        </div>
+
+        <div class="sticker" style="--rot:-1deg;">
+          <img src="assets/food/chicken-burger.jpg" onerror="this.src='https://via.placeholder.com/900x600?text=Chicken+Burger+Pic';" alt="chicken burger">
+        </div>
+
+        <p>
+          a chicken burger is comfort in sandwich form. crispy outside, soft and juicy inside, and the sauce makes everything ten times better.
+          it’s the kind of food that feels fun and cozy at the same time.
+          and i love that you like chicken burgers because it feels like a chill happy meal, like laughing and talking and just being comfy.
+        </p>
+
+        <p class="fun-fact">
+          fun fact: the chicken sandwich became a huge global thing when fast food places perfected crispy chicken recipes in the 80s and 90s.
+        </p>
+      </div>
+
+    </div>
+
+    <h2 style="margin-top:28px; margin-bottom:10px;">Favorite Snacks</h2>
+
+    <div class="snack-grid">
+      <div class="snack">
+        <h3><span>🍫</span>kinder eggs</h3>
+        <p>
+          kinder eggs are literally childhood happiness wrapped in chocolate. the chocolate is soft and sweet and the surprise inside makes it feel magical.
+          i love that you like them because it feels playful and cute and just you.
+        </p>
+        <p class="fun-fact">
+          fun fact: kinder surprise was created in italy in 1974 and became famous because it combines candy and a toy in one.
+        </p>
+      </div>
+
+      <div class="snack">
+        <h3><span>🍟</span>chips</h3>
+        <p>
+          chips are the ultimate comfort snack. salty and crunchy and addictive in the best way.
+          perfect for late night talks, movie time, or just random snacking while you’re chilling.
+        </p>
+        <p class="fun-fact">
+          fun fact: potato chips were accidentally invented in 1853 when a chef sliced potatoes super thin and people ended up loving them.
+        </p>
+      </div>
+
+      <div class="snack">
+        <h3><span>🍦</span>ice creams</h3>
+        <p>
+          ice cream feels like happiness in frozen form. sweet, creamy, and comforting.
+          it’s the kind of thing that makes bad days better instantly, and i love that you love it.
+        </p>
+        <p class="fun-fact">
+          fun fact: the first ice cream cone got popular at the 1904 world’s fair and people went crazy for it.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="music anchor-pad" id="games">
+  <h2 class="reveal">Games</h2>
+
+  <div class="paper-card reveal">
+    <h2 style="margin-bottom:12px;">Cookie Run Kingdom</h2>
+    <p>
+      cookie run kingdom is colorful and chaotic in the cutest way possible. it’s strategy and building and collecting characters that actually feel like their own little world.
+      i love that you like it because it matches your vibe. cute but smart and lowkey intense when you get into it.
+    </p>
+    <p class="fun-fact">
+      fun fact: cookie run started as a mobile endless runner before evolving into the full kingdom building rpg vibe.
+    </p>
+
+    <h2 style="margin-top:26px; margin-bottom:12px;">Mo.co</h2>
+    <p>
+      mo.co feels fast and energetic and satisfying. it’s one of those games that keeps your brain locked in without it feeling stressful.
+      i love that you enjoy it because it shows you like movement and action and that “okay one more game” feeling.
+    </p>
+    <p class="fun-fact">
+      fun fact: mo.co is made by supercell, the same company behind clash of clans and brawl stars.
+    </p>
+
+    <h2 style="margin-top:26px; margin-bottom:12px;">Minecraft</h2>
+    <p>
+      minecraft is basically endless creativity. you can build anything and make a whole world your own.
+      i love that you like minecraft because it shows your creative side and that you can be chill but also adventurous whenever you want.
+    </p>
+    <p class="fun-fact">
+      fun fact: minecraft is the best selling video game of all time with over 300 million copies sold.
+    </p>
+
+    <h2 style="margin-top:26px; margin-bottom:12px;">Roblox</h2>
+    <p>
+      roblox is chaotic fun and infinite options. you can play thousands of different games and find something new every time.
+      i love that you like roblox because it fits your playful side and the way you always find fun in random things.
+    </p>
+    <p class="fun-fact">
+      fun fact: roblox launched in 2006 and got insanely huge because players can create their own games inside it.
+    </p>
+  </div>
+</section>
+
+<section class="music anchor-pad" id="books">
+  <h2 class="reveal">Books</h2>
+  <p class="reveal">
+    books feel deeper when i know you’d love them too. stories feel softer when i imagine reading next to you and hearing your thoughts about every little thing.
+  </p>
+</section>
+
+<section class="letter anchor-pad" id="letter">
+  <h2 class="reveal">A Letter To You</h2>
+  <p class="reveal">
+    my dearest jamela<br><br>
+    i don’t know what to say or start with because the second i try to write this my heart starts beating so fast and my mind goes blank even though i have a million things i want to tell you.<br><br>
+    ever since i met you my life has not been the same. you changed my life in the best way possible. you made everything feel softer and safer and you made me believe i am worth loving. and i need you to know this clearly you are more than enough. you always have been. even on the days you doubt yourself you are still enough and still worthy of all the love in the world.<br><br>
+    i love the way you talk and the way you laugh and the way you exist. i love the little things you do without realizing how cute they are. and i promise you i will always be here. i will always choose you. i will always remind you how special you are.
+  </p>
+
+  <button class="btn reveal" style="margin-top:22px" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">back to top</button>
+</section>
+
+<!-- BAND PAGES -->
+<section class="band-page anchor-pad" id="metallica">
+  <h2>Metallica</h2>
+  <p>
+    metallica is not just a band. it is power and fire and emotion turned into sound. their songs feel like strength when everything feels heavy and like courage when your chest is full of feelings you can’t explain. loud riffs mixed with real vulnerability. it’s the kind of music that makes you feel alive and understood at the same time.
+  </p>
+  <p class="fun-fact">
+    fun fact: the black album is one of the best selling albums ever and it helped bring metal to a massive mainstream audience.
+  </p>
+  <button class="back-btn" onclick="closeBands()">back</button>
+</section>
+
+<section class="band-page anchor-pad" id="aic">
+  <h2>Alice in Chains</h2>
+  <p>
+    alice in chains feels like late night thoughts turned into music. heavy but in a real way not just loud. their harmonies are haunting and honest and the songs feel like they sit with pain instead of hiding it. it’s music for people who overthink and overfeel and still find beauty in the dark.
+  </p>
+  <p class="fun-fact">
+    fun fact: their mtv unplugged show is one of the most emotional and legendary acoustic performances in rock history.
+  </p>
+  <button class="back-btn" onclick="closeBands()">back</button>
+</section>
+
+<section class="band-page anchor-pad" id="radiohead">
+  <h2>Radiohead</h2>
+  <p>
+    radiohead feels like atmosphere. like floating while your brain is running a thousand miles an hour. their music understands anxiety and love and the weird feeling of being human. it’s the kind of sound that makes you feel seen in places you never had words for.
+  </p>
+  <p class="fun-fact">
+    fun fact: in rainbows was released with a pay what you want option and people could literally choose their own price.
+  </p>
+  <button class="back-btn" onclick="closeBands()">back</button>
+</section>
+
+<section class="band-page anchor-pad" id="him">
+  <h2>HIM</h2>
+  <p>
+    him feels like romance wrapped in darkness. love metal. dramatic in the best way. their songs feel like loving someone so much it almost hurts. heavy guitars but soft emotions underneath. it’s the perfect mix of passion and pain and beauty.
+  </p>
+  <p class="fun-fact">
+    fun fact: the heartagram symbol became so iconic that fans all over the world tattooed it as a symbol of love and darkness together.
+  </p>
+  <button class="back-btn" onclick="closeBands()">back</button>
+</section>
+
+<footer>
+  Made with love for Jamela
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+/* sticky nav + scroll-top */
+const nav = document.getElementById("nav");
+const scrollBtn = document.getElementById("scrollTopBtn");
+const stickyPoint = 140;
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > stickyPoint) nav.classList.add("sticky");
+  else nav.classList.remove("sticky");
+
+  if (window.scrollY > 400) scrollBtn.style.display = "flex";
+  else scrollBtn.style.display = "none";
+});
+
+function scrollToTop(){
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* active section highlight */
+const navLinks = Array.from(document.querySelectorAll(".navbar a"));
+const sections = [
+  document.getElementById("top"),
+  document.getElementById("music"),
+  document.getElementById("bands"),
+  document.getElementById("food"),
+  document.getElementById("games"),
+  document.getElementById("books"),
+  document.getElementById("letter")
+];
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(a => a.classList.toggle("active", a.dataset.target === id));
+    }
+  });
+}, { threshold:0.55 });
+
+sections.forEach(sec => { if(sec) observer.observe(sec); });
+
+/* reveal animations */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+}, { threshold: 0.18 });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* band pages */
+function openBand(id){
+  document.querySelectorAll('.band-page').forEach(p => p.style.display='none');
+  const page = document.getElementById(id);
+  page.style.display='flex';
+  page.scrollIntoView({behavior:'smooth'});
+}
+function closeBands(){
+  document.querySelectorAll('.band-page').forEach(p => p.style.display='none');
+  document.getElementById('bands').scrollIntoView({behavior:'smooth'});
+}
+
+/* music player toggle */
+function togglePlayer(){
+  const player = document.getElementById("player");
+  const btn = document.getElementById("playerToggle");
+  player.classList.toggle("collapsed");
+  btn.textContent = player.classList.contains("collapsed") ? "show" : "hide";
+}
+
+/* falling cherry effect */
+const rain = document.getElementById("cherry-rain");
+
+function spawnCherry(){
+  const c = document.createElement("div");
+  c.className = "falling-cherry";
+
+  const startX = Math.random() * window.innerWidth;
+  const drift = (Math.random() * 140 - 70).toFixed(0) + "px";
+  const size = (Math.random() * 10 + 10).toFixed(0); // 10-20px
+  const duration = (Math.random() * 5 + 6).toFixed(2); // 6-11s
+
+  c.style.left = startX + "px";
+  c.style.width = size + "px";
+  c.style.height = size + "px";
+  c.style.setProperty("--drift", drift);
+  c.style.animationDuration = duration + "s";
+  c.style.opacity = (Math.random() * 0.35 + 0.45).toFixed(2);
+
+  rain.appendChild(c);
+  setTimeout(() => c.remove(), (parseFloat(duration) * 1000) + 200);
+}
+
+setInterval(() => {
+  const count = Math.random() < 0.6 ? 1 : 2;
+  for(let i=0;i<count;i++) spawnCherry();
+}, 900);
+</script>
+
+</body>
+</html>

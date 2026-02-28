@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pink: #ff4d6d;
+  --pink-glow: rgba(255, 77, 109, 0.4);
+  --bg-dark: #07070b;
+  --bg-darker: #0e0b12;
+  --text-main: #f5f0f0;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased overflow-x-hidden;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background: 
+      radial-gradient(900px 650px at 50% 20%, rgba(255,77,109,.12), transparent 60%),
+      radial-gradient(700px 520px at 20% 80%, rgba(234,223,205,.10), transparent 55%),
+      radial-gradient(700px 520px at 85% 75%, rgba(120,15,35,.20), transparent 58%),
+      linear-gradient(180deg, var(--bg-dark), var(--bg-darker));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    @apply tracking-tight;
+  }
+}
+
+/* Custom Film Grain Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+/* Smooth Scrolling Padding */
+.anchor-pad {
+  scroll-margin-top: 100px;
+}
+
+/* Paper Card Aesthetic */
+.paper-card {
+  @apply relative p-6 md:p-10 rounded-2xl md:rounded-3xl mt-6;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* CSS Cherries Decoration */
+.cherries {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 32px;
+  height: 32px;
+  opacity: 0.85;
+}
+.cherry {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8fa3, #c9184a);
+  box-shadow: 0 4px 8px rgba(201, 24, 74, 0.4);
+}
+.cherry:nth-child(1) { bottom: 0; left: 0; }
+.cherry:nth-child(2) { bottom: -4px; right: 0; }
+.cherry::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: 4px;
+  width: 14px; height: 16px;
+  border: 2px solid #829460;
+  border-left: none; border-bottom: none;
+  border-radius: 0 12px 0 0;
+  transform: rotate(-15deg);
+}
+.cherry:nth-child(2)::before {
+  left: -8px; transform: rotate(-45deg); width: 12px; top: -14px;
+}
+
+/* Food Card Specifics */
+.food-card {
+  @apply relative p-6 rounded-2xl flex flex-col gap-4 overflow-hidden;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: 0.3s ease;
+}
+.food-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 77, 109, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.food-card:hover .sparkles {
+  opacity: 0.15;
+  animation: floatSparkles 4s linear infinite;
+}
+@keyframes floatSparkles {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+
+.food-badge {
+  @apply absolute top-4 right-4 text-xs font-semibold py-1 px-3 rounded-full;
+  background: linear-gradient(135deg, rgba(255,77,109,0.2), rgba(168,20,60,0.2));
+  border: 1px solid rgba(255,77,109,0.3);
+  color: #ffb3c1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sticker {
+  @apply mx-auto relative rounded-xl overflow-hidden;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 4/3;
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transform: rotate(var(--rot));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.food-card:hover .sticker {
+  transform: rotate(calc(var(--rot) * -0.5)) scale(1.05);
+}
+.sticker img {
+  @apply w-full h-full object-cover rounded-lg;
+}
+
+/* Scrapbook Gallery */
+.scrapbook-page {
+  @apply relative w-full mt-12 min-h-[500px] md:min-h-[700px];
+}
+.shot {
+  @apply absolute p-3 pb-10 bg-white rounded shadow-2xl;
+  border: 1px solid rgba(0,0,0,0.1);
+  transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: sepia(0.1) contrast(1.05);
+  cursor: pointer;
+}
+.shot:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  z-index: 50 !important;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  filter: sepia(0) contrast(1.1);
+}
+.shot img {
+  @apply w-full h-full object-cover border border-gray-200;
+}
+
+/* Falling Cherries Animation */
+.falling-cherry {
+  position: absolute;
+  top: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.25), transparent 45%), rgba(170,20,60,1);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+  animation: fall linear forwards;
+}
+.falling-cherry::after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 10px;
+  border: 2px solid rgba(234,223,205,.35);
+  border-left: none; border-bottom: none;
+  transform: rotate(35deg);
+  top: -8px; left: 7px;
+  border-radius: 2px;
+  opacity: .7;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+  100% { transform: translateY(110vh) translateX(var(--drift)) rotate(220deg); }
+}
