@@ -1,0 +1,10 @@
+Improve database seeding logic to prevent duplicate entries
+
+Update the database seeding process to check for existing items before creating new ones, preventing duplicate entries.
+
+Replit-Commit-Author: Agent
+Replit-Commit-Session-Id: 9635c49e-f7c0-4b18-8c9e-56fafade46ad
+Replit-Commit-Checkpoint-Type: full_checkpoint
+Replit-Commit-Event-Id: 5b7510ed-721d-4706-be7e-9274bcedac42
+Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/e6e919fc-4b2c-42bb-97e6-91e57bc5a0a1/9635c49e-f7c0-4b18-8c9e-56fafade46ad/Xrsi07n
+Replit-Helium-Checkpoint-Created: true
